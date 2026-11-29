@@ -1,0 +1,97 @@
+
+Summary:
+  Total:	120.0015 secs
+  Slowest:	0.0103 secs
+  Fastest:	0.0000 secs
+  Average:	0.0002 secs
+  Requests/sec:	9999.0542
+  
+  Total data:	74844380 bytes
+  Size/request:	74 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.001 [993344]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.002 [5850]	|
+  0.003 [455]	|
+  0.004 [76]	|
+  0.005 [51]	|
+  0.006 [88]	|
+  0.007 [42]	|
+  0.008 [0]	|
+  0.009 [2]	|
+  0.010 [91]	|
+
+
+Latency distribution:
+  10% in 0.0001 secs
+  25% in 0.0001 secs
+  50% in 0.0002 secs
+  75% in 0.0002 secs
+  90% in 0.0003 secs
+  95% in 0.0004 secs
+  99% in 0.0008 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0103 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0019 secs
+  resp wait:	0.0002 secs, 0.0000 secs, 0.0102 secs
+  resp read:	0.0000 secs, 0.0000 secs, 0.0021 secs
+
+Status code distribution:
+  [200]	1000000 responses
+
+Error distribution:
+  [48400]	Get "http://10.10.0.100/": dial tcp 10.10.0.100:80: connect: connection refused
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52364->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52366->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52368->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52396->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52400->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52402->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52420->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52422->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52438->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52440->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52450->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52460->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52472->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52486->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52488->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52496->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52502->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52518->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52522->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52526->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52534->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52536->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52540->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52546->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52550->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52552->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52556->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52564->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52572->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52578->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52594->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52604->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52610->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52622->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52634->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52642->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52650->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52666->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52668->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52682->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52684->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52690->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52702->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52710->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52712->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52714->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52726->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52730->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52746->10.10.0.100:80: read: connection reset by peer
+  [1]	Get "http://10.10.0.100/": read tcp 10.10.0.50:52750->10.10.0.100:80: read: connection reset by peer
+

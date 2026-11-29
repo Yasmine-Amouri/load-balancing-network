@@ -1,0 +1,7 @@
+    100 web1
+    100 web2
+    100 web3
+--- Cumul HAProxy (stot) ---
+web1 98860
+web2 98859
+web3 98859

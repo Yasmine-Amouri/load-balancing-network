@@ -1,0 +1,170 @@
+services:
+  lb1:
+    build: ./lb
+    image: lb-haproxy:1
+    container_name: lb1
+    environment:
+      LB_NAME: lb1
+      ENABLE_KEEPALIVED: "1"
+      STATE: ${LB1_STATE:-MASTER}     # BACKUP pour le test nopreempt (P7)
+      PRIORITY: "150"
+      FRONT_IP: 10.10.0.11
+      PEER_IP: 10.10.0.12
+      NOPREEMPT: ${NOPREEMPT:-0}
+      BALANCE: ${BALANCE:-leastconn}  # algorithme retenu en A2
+      RETRIES: ${RETRIES:-3}
+      W1: "1"
+      W2: "1"
+      W3: "1"
+    cap_add: [NET_ADMIN, NET_RAW]     # VIP + sockets VRRP/ARP
+    volumes:
+      - ./lb/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "8404:8404"
+    networks:
+      net_front: { ipv4_address: 10.10.0.11 }
+      net_back:  { ipv4_address: 10.20.0.11 }
+      net_mgmt:  { ipv4_address: 10.30.0.11 }
+    depends_on: [web1, web2, web3]
+
+  lb2:
+    build: ./lb
+    image: lb-haproxy:1
+    container_name: lb2
+    environment:
+      LB_NAME: lb2
+      ENABLE_KEEPALIVED: "1"
+      STATE: BACKUP
+      PRIORITY: "100"
+      FRONT_IP: 10.10.0.12
+      PEER_IP: 10.10.0.11
+      NOPREEMPT: ${NOPREEMPT:-0}
+      BALANCE: ${BALANCE:-leastconn}
+      RETRIES: ${RETRIES:-3}
+      W1: "1"
+      W2: "1"
+      W3: "1"
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./lb/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "8414:8404"                   # stats lb2 sur 8414 côté hôte
+    networks:
+      net_front: { ipv4_address: 10.10.0.12 }
+      net_back:  { ipv4_address: 10.20.0.12 }
+      net_mgmt:  { ipv4_address: 10.30.0.12 }
+    depends_on: [web1, web2, web3]
+
+  web1:
+    build: ./web
+    image: lb-web:1
+    container_name: web1
+    environment: { SERVER_ID: web1 }
+    cpus: 0.5
+    mem_limit: 256m
+    cap_add: [NET_ADMIN]
+    networks:
+      net_back: { ipv4_address: 10.20.0.21 }
+      net_mgmt: { ipv4_address: 10.30.0.21 }
+
+  web2:
+    build: ./web
+    image: lb-web:1
+    container_name: web2
+    environment: { SERVER_ID: web2 }
+    cpus: 0.5
+    mem_limit: 256m
+    networks:
+      net_back: { ipv4_address: 10.20.0.22 }
+      net_mgmt: { ipv4_address: 10.30.0.22 }
+
+  web3:
+    build: ./web
+    image: lb-web:1
+    container_name: web3
+    environment: { SERVER_ID: web3 }
+    cpus: ${WEB3_CPUS:-0.5}
+    mem_limit: 256m
+    networks:
+      net_back: { ipv4_address: 10.20.0.23 }
+      net_mgmt: { ipv4_address: 10.30.0.23 }
+
+  client:
+    build: ./client
+    image: lb-client:1
+    container_name: client
+    networks:
+      net_front: { ipv4_address: 10.10.0.50 }
+
+  # Exporters Nginx : partagent la pile réseau du web => 9113 sur 10.30.0.2x
+  exp-web1:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    container_name: exp-web1
+    network_mode: "service:web1"
+    command: ["--nginx.scrape-uri=http://127.0.0.1/stub_status"]
+    depends_on: [web1]
+
+  exp-web2:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    container_name: exp-web2
+    network_mode: "service:web2"
+    command: ["--nginx.scrape-uri=http://127.0.0.1/stub_status"]
+    depends_on: [web2]
+
+  exp-web3:
+    image: nginx/nginx-prometheus-exporter:1.4.2
+    container_name: exp-web3
+    network_mode: "service:web3"
+    command: ["--nginx.scrape-uri=http://127.0.0.1/stub_status"]
+    depends_on: [web3]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports: ["9090:9090"]
+    networks:
+      net_mgmt: { ipv4_address: 10.30.0.31 }
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    container_name: grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    networks:
+      net_mgmt: { ipv4_address: 10.30.0.32 }
+    depends_on: [prometheus]
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.52.1
+    container_name: cadvisor
+    privileged: true
+    command: ["--docker_only=true", "--housekeeping_interval=5s"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks:
+      net_mgmt: { ipv4_address: 10.30.0.33 }
+
+networks:
+  net_front:
+    driver: bridge
+    ipam:
+      config: [{ subnet: 10.10.0.0/24, gateway: 10.10.0.1 }]
+  net_back:
+    driver: bridge
+    ipam:
+      config: [{ subnet: 10.20.0.0/24, gateway: 10.20.0.1 }]
+  net_mgmt:
+    driver: bridge
+    ipam:
+      config: [{ subnet: 10.30.0.0/24, gateway: 10.30.0.1 }]

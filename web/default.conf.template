@@ -22,4 +22,11 @@ server {
     location = /big.bin {
         root /usr/share/nginx/html;
     }
+    location = /stub_status {
+        stub_status;
+        access_log off;
+        allow 127.0.0.1;
+        allow 10.30.0.0/24;
+        deny all;
+    }
 }
