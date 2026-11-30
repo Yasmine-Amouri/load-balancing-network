@@ -5,19 +5,18 @@ services:
     container_name: lb1
     environment:
       LB_NAME: lb1
+      MGMT_IP: 10.30.0.11
       BALANCE: ${BALANCE:-roundrobin}
       RETRIES: ${RETRIES:-3}
       W1: ${W1:-1}
       W2: ${W2:-1}
       W3: ${W3:-1}
-    volumes:
-      - ./lb/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
     ports:
-      - "8404:8404"            # page stats (hôte)
+      - "127.0.0.1:8404:8404"  # page stats (hôte)
     networks:
       net_front: { ipv4_address: 10.10.0.11 }
       net_back:  { ipv4_address: 10.20.0.11 }
-      net_mgmt:  { ipv4_address: 10.30.0.11 }
+      net_mgmt:  { ipv4_address: 10.30.0.11, gw_priority: 1 }
     depends_on: [web1, web2, web3]
 
   web1:

@@ -1,0 +1,6 @@
+Requêtes sonde : 700 (200 : 700, échecs : 0)
+Disponibilité par requêtes : 100.00 %
+Phase avant : 228/228 réponses 200 (100.00 %)
+Phase panne : 248/248 réponses 200 (100.00 %)
+Phase après : 224/224 réponses 200 (100.00 %)
+Aucune coupure observée autour de l'événement.

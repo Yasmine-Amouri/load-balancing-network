@@ -1,0 +1,14 @@
+Requêtes sonde : 884 (200 : 875, échecs : 9)
+Disponibilité par requêtes : 98.98 %
+Phase avant : 228/228 réponses 200 (100.00 %)
+Phase panne : 418/427 réponses 200 (97.89 %)
+Phase après : 229/229 réponses 200 (100.00 %)
+Coupure : 0.746 s (dernier 200 1795997652.455, premier 200 1795997653.202).
+Coupure : 0.749 s (dernier 200 1795997653.323, premier 200 1795997654.073).
+Coupure : 0.749 s (dernier 200 1795997654.197, premier 200 1795997654.946).
+Coupure : 0.747 s (dernier 200 1795997655.072, premier 200 1795997655.819).
+Coupure : 0.744 s (dernier 200 1795997655.943, premier 200 1795997656.688).
+Coupure : 0.743 s (dernier 200 1795997656.810, premier 200 1795997657.553).
+Coupure : 0.745 s (dernier 200 1795997657.553, premier 200 1795997658.298).
+Coupure : 0.750 s (dernier 200 1795997658.551, premier 200 1795997659.301).
+Coupure : 0.748 s (dernier 200 1795997659.301, premier 200 1795997660.049).

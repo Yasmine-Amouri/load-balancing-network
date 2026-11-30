@@ -1,0 +1,4 @@
+2026-11-29T22:17:59.263117567Z Server be_web/web2 is DOWN, reason: Layer4 timeout, check duration: 2000ms. 2 active and 0 backup servers left. 14 sessions active, 0 requeued, 0 remaining in queue.
+2026-11-29T22:17:59.263160806Z [WARNING]  (15) : Server be_web/web2 is DOWN, reason: Layer4 timeout, check duration: 2000ms. 2 active and 0 backup servers left. 14 sessions active, 0 requeued, 0 remaining in queue.
+2026-11-29T22:18:53.367671311Z Server be_web/web2 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-11-29T22:18:53.367768634Z [WARNING]  (15) : Server be_web/web2 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.

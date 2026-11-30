@@ -1,0 +1,20 @@
+2026-11-29T23:18:02.785831852Z [NOTICE]   (8) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:18:02.785998487Z [WARNING]  (8) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:18:02.786030226Z [WARNING]  (8) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-29T23:18:02.791422990Z Warnings were found.
+2026-11-29T23:18:02.815518397Z Sun Nov 29 23:18:02 2026: Starting Keepalived v2.3.4 (06/10,2025)
+2026-11-29T23:18:02.816060402Z Sun Nov 29 23:18:02 2026: Running on Linux 7.2.5-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Sep 11 15:11:05 UTC 2026 (built for Linux 7.0.0)
+2026-11-29T23:18:02.816159362Z Sun Nov 29 23:18:02 2026: Command line: 'keepalived' '--dont-fork' '--log-console' '-f' '/etc/keepalived/keepalived.conf'
+2026-11-29T23:18:02.816395580Z Sun Nov 29 23:18:02 2026: Configuration file /etc/keepalived/keepalived.conf
+2026-11-29T23:18:02.817440222Z Sun Nov 29 23:18:02 2026: NOTICE: setting config option max_auto_priority should result in better keepalived performance
+2026-11-29T23:18:02.818200365Z Sun Nov 29 23:18:02 2026: Starting VRRP child process, pid=17
+2026-11-29T23:18:02.824818717Z Sun Nov 29 23:18:02 2026: (VI_1) Entering BACKUP STATE (init)
+2026-11-29T23:18:02.824896440Z Sun Nov 29 23:18:02 2026: Startup complete
+2026-11-29T23:18:02.826737789Z Sun Nov 29 23:18:02 2026: VRRP_Script(chk_haproxy) succeeded
+2026-11-29T23:18:02.909985980Z [NOTICE]   (15) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:18:02.910110887Z [WARNING]  (15) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:18:02.910373880Z [WARNING]  (15) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-29T23:18:03.370290915Z Sun Nov 29 23:18:03 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:18:04.370775061Z Sun Nov 29 23:18:04 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:18:05.370411627Z Sun Nov 29 23:18:05 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:18:06.238816518Z Sun Nov 29 23:18:06 2026: (VI_1) Entering MASTER STATE

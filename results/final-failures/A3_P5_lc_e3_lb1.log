@@ -1,0 +1,24 @@
+2026-11-29T23:11:29.323506598Z Sun Nov 29 23:11:29 2026: Stopping
+2026-11-29T23:11:30.332161821Z Sun Nov 29 23:11:30 2026: Stopped
+2026-11-29T23:11:30.333770166Z Sun Nov 29 23:11:30 2026: Stopped Keepalived v2.3.4 (06/10,2025)
+2026-11-29T23:11:30.345808033Z Terminated
+2026-11-29T23:12:30.223770863Z [NOTICE]   (8) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:12:30.223901857Z [WARNING]  (8) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:12:30.223917691Z [WARNING]  (8) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-29T23:12:30.227351653Z Warnings were found.
+2026-11-29T23:12:30.247997881Z Sun Nov 29 23:12:30 2026: Starting Keepalived v2.3.4 (06/10,2025)
+2026-11-29T23:12:30.248090718Z Sun Nov 29 23:12:30 2026: Running on Linux 7.2.5-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Sep 11 15:11:05 UTC 2026 (built for Linux 7.0.0)
+2026-11-29T23:12:30.248114392Z Sun Nov 29 23:12:30 2026: Command line: 'keepalived' '--dont-fork' '--log-console' '-f' '/etc/keepalived/keepalived.conf'
+2026-11-29T23:12:30.248276766Z Sun Nov 29 23:12:30 2026: Configuration file /etc/keepalived/keepalived.conf
+2026-11-29T23:12:30.249178101Z Sun Nov 29 23:12:30 2026: NOTICE: setting config option max_auto_priority should result in better keepalived performance
+2026-11-29T23:12:30.249453954Z Sun Nov 29 23:12:30 2026: Starting VRRP child process, pid=17
+2026-11-29T23:12:30.254687475Z Sun Nov 29 23:12:30 2026: Startup complete
+2026-11-29T23:12:30.255459852Z Sun Nov 29 23:12:30 2026: (VI_1) Entering BACKUP STATE (init)
+2026-11-29T23:12:30.257911455Z Sun Nov 29 23:12:30 2026: VRRP_Script(chk_haproxy) succeeded
+2026-11-29T23:12:30.318193681Z [NOTICE]   (15) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:12:30.318275557Z [WARNING]  (15) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:12:30.318296673Z [WARNING]  (15) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-29T23:12:30.947742200Z Sun Nov 29 23:12:30 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:12:31.947697653Z Sun Nov 29 23:12:31 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:12:32.948163525Z Sun Nov 29 23:12:32 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:12:33.669150354Z Sun Nov 29 23:12:33 2026: (VI_1) Entering MASTER STATE

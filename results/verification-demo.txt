@@ -1,0 +1,779 @@
+2026-11-30T11:20:03Z | hôte fedora, 16 CPU logiques, noyau 7.2.5-200.fc44.x86_64, Docker 29.8.2, Compose 2.40.3, commit 675e040
+#1 [internal] load local bake definitions
+#1 reading from stdin 944B done
+#1 DONE 0.0s
+
+#2 [web1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 593B done
+#2 DONE 0.0s
+
+#3 [client internal] load build definition from Dockerfile
+#3 transferring dockerfile: 613B done
+#3 DONE 0.0s
+
+#4 [client internal] load metadata for docker.io/library/golang:1.23
+#4 DONE 1.4s
+
+#5 [client internal] load metadata for docker.io/library/debian:12-slim
+#5 ...
+
+#6 [web1 internal] load metadata for docker.io/library/nginx:1.27.3
+#6 DONE 1.7s
+
+#5 [client internal] load metadata for docker.io/library/debian:12-slim
+#5 DONE 1.7s
+
+#7 [web1 internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [client internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [web1 internal] load build context
+#9 DONE 0.0s
+
+#10 [client internal] load build context
+#10 DONE 0.0s
+
+#11 [web1 1/7] FROM docker.io/library/nginx:1.27.3@sha256:bc2f6a7c8ddbccf55bdb19659ce3b0a92ca6559e86d42677a5a02ef6bda2fcef
+#11 resolve docker.io/library/nginx:1.27.3@sha256:bc2f6a7c8ddbccf55bdb19659ce3b0a92ca6559e86d42677a5a02ef6bda2fcef 0.1s done
+#11 DONE 0.1s
+
+#12 [client build 1/4] FROM docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0
+#12 resolve docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0 0.1s done
+#12 DONE 0.1s
+
+#13 [client stage-1 1/6] FROM docker.io/library/debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#13 resolve docker.io/library/debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#13 DONE 0.1s
+
+#9 [web1 internal] load build context
+#9 transferring context: 582B done
+#9 DONE 0.0s
+
+#10 [client internal] load build context
+#10 transferring context: 462B done
+#10 DONE 0.0s
+
+#14 [web1 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends iperf3 iproute2 curl  && rm -rf /var/lib/apt/lists/*  && head -c 10M /dev/urandom > /usr/share/nginx/html/big.bin
+#14 CACHED
+
+#15 [web1 6/7] COPY 40-iperf3.sh /docker-entrypoint.d/40-iperf3.sh
+#15 CACHED
+
+#16 [web1 3/7] RUN sed -i '1i load_module modules/ngx_http_js_module.so;' /etc/nginx/nginx.conf
+#16 CACHED
+
+#17 [web1 4/7] COPY njs/slow.js /etc/nginx/njs/slow.js
+#17 CACHED
+
+#18 [web1 5/7] COPY default.conf.template /etc/nginx/templates/default.conf.template
+#18 CACHED
+
+#19 [web1 7/7] RUN chmod +x /docker-entrypoint.d/40-iperf3.sh
+#19 CACHED
+
+#20 [client stage-1 2/6] RUN apt-get update  && apt-get install -y --no-install-recommends curl iperf3 iproute2 procps  && rm -rf /var/lib/apt/lists/*
+#20 CACHED
+
+#21 [client stage-1 3/6] COPY --from=build /go/bin/hey /usr/local/bin/hey
+#21 CACHED
+
+#22 [client build 4/4] RUN CGO_ENABLED=0 go build -o /go/bin/rxload /src/rxload.go
+#22 CACHED
+
+#23 [client stage-1 5/6] COPY sonde.sh /usr/local/bin/sonde.sh
+#23 CACHED
+
+#24 [client stage-1 4/6] COPY --from=build /go/bin/rxload /usr/local/bin/rxload
+#24 CACHED
+
+#25 [client build 2/4] RUN go install github.com/rakyll/hey@v0.1.4
+#25 CACHED
+
+#26 [client build 3/4] COPY rxload.go /src/rxload.go
+#26 CACHED
+
+#27 [client stage-1 6/6] RUN chmod +x /usr/local/bin/sonde.sh
+#27 CACHED
+
+#28 [client] exporting to image
+#28 exporting layers done
+#28 exporting manifest sha256:ed20734428896694a3e8783222e116bf155919d5a9380e2aaa59d81fb9df1034 0.0s done
+#28 exporting config sha256:5806e7f8d566bd6e4e3414d1bcc01bd1794f591dafec7ff979c5c7a71570f8e7
+#28 exporting config sha256:5806e7f8d566bd6e4e3414d1bcc01bd1794f591dafec7ff979c5c7a71570f8e7 0.0s done
+#28 exporting attestation manifest sha256:076fff847c330f595f4b45b4f37d93851146a5e8ebd668a4c199139960d5654e 0.0s done
+#28 exporting manifest list sha256:a26f11559bb86bab894107e9f299c5b45e71a0b5f841a448e8b8f32db0372e37 0.0s done
+#28 naming to docker.io/library/lb-client:1 0.0s done
+#28 unpacking to docker.io/library/lb-client:1 0.0s done
+#28 DONE 0.3s
+
+#29 [web1] exporting to image
+#29 exporting layers 0.0s done
+#29 exporting manifest sha256:931060445c75b2537aa3c703e7be9173482bc052762cd38a6831f500ce7effce 0.0s done
+#29 exporting config sha256:1167c73169c73e5e3da5f5490dc619e1dd9a64f3425ccb0c4d31bb0c134099e2 0.0s done
+#29 exporting attestation manifest sha256:71467613b5ce5f78758b9b797f10badf6627e3335d23d14c1b22f768420a3abe 0.0s done
+#29 exporting manifest list sha256:ff75fa3f9ae191ed9af41c5f09831c282433af98a25825b6a2e60daf561de3c2 0.0s done
+#29 naming to docker.io/library/lb-web:1 done
+#29 unpacking to docker.io/library/lb-web:1 0.0s done
+#29 DONE 0.3s
+
+#30 [client] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#31 [web1] resolving provenance for metadata file
+#31 DONE 0.0s
+ lb-client:1  Built
+ lb-web:1  Built
+ Network projetrxdemo_net_front  Creating
+ Network projetrxdemo_net_front  Created
+ Container web1  Creating
+ Container client  Creating
+ Container client  Created
+ Container web1  Created
+ Container web1  Starting
+ Container client  Starting
+ Container client  Started
+ Container web1  Started
+2026-11-30T11:20:09Z | A1 : service prêt
+X-Server: web1
+rxload : 100/100 réponses 200
+ Container client  Stopping
+ Container web1  Stopping
+ Container web1  Stopped
+ Container web1  Removing
+ Container web1  Removed
+ Container client  Stopped
+ Container client  Removing
+ Container client  Removed
+ Network projetrxdemo_net_front  Removing
+ Network projetrxdemo_net_front  Removed
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.21kB done
+#1 DONE 0.0s
+
+#2 [web3 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 593B done
+#2 DONE 0.0s
+
+#3 [lb1 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 419B done
+#3 DONE 0.0s
+
+#4 [client internal] load build definition from Dockerfile
+#4 transferring dockerfile: 613B done
+#4 DONE 0.1s
+
+#5 [web3 internal] load metadata for docker.io/library/nginx:1.27.3
+#5 DONE 0.5s
+
+#6 [client internal] load metadata for docker.io/library/golang:1.23
+#6 DONE 0.5s
+
+#7 [client internal] load metadata for docker.io/library/debian:12-slim
+#7 DONE 0.5s
+
+#8 [web3 internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [web3 internal] load build context
+#9 DONE 0.0s
+
+#10 [client internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.0s
+
+#11 [client internal] load build context
+#11 DONE 0.0s
+
+#12 [web3 1/7] FROM docker.io/library/nginx:1.27.3@sha256:bc2f6a7c8ddbccf55bdb19659ce3b0a92ca6559e86d42677a5a02ef6bda2fcef
+#12 resolve docker.io/library/nginx:1.27.3@sha256:bc2f6a7c8ddbccf55bdb19659ce3b0a92ca6559e86d42677a5a02ef6bda2fcef 0.1s done
+#12 resolve docker.io/library/nginx:1.27.3@sha256:bc2f6a7c8ddbccf55bdb19659ce3b0a92ca6559e86d42677a5a02ef6bda2fcef 0.1s done
+#12 DONE 0.1s
+
+#13 [client stage-1 1/6] FROM docker.io/library/debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#13 resolve docker.io/library/debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#13 DONE 0.1s
+
+#14 [client build 1/4] FROM docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0
+#14 resolve docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0 0.1s done
+#14 DONE 0.1s
+
+#9 [web1 internal] load build context
+#9 transferring context: 360B done
+#9 DONE 0.0s
+
+#15 [web1 5/7] COPY default.conf.template /etc/nginx/templates/default.conf.template
+#15 CACHED
+
+#16 [web1 6/7] COPY 40-iperf3.sh /docker-entrypoint.d/40-iperf3.sh
+#16 CACHED
+
+#17 [web1 3/7] RUN sed -i '1i load_module modules/ngx_http_js_module.so;' /etc/nginx/nginx.conf
+#17 CACHED
+
+#18 [web1 4/7] COPY njs/slow.js /etc/nginx/njs/slow.js
+#18 CACHED
+
+#19 [web1 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends iperf3 iproute2 curl  && rm -rf /var/lib/apt/lists/*  && head -c 10M /dev/urandom > /usr/share/nginx/html/big.bin
+#19 CACHED
+
+#20 [web1 7/7] RUN chmod +x /docker-entrypoint.d/40-iperf3.sh
+#20 CACHED
+
+#11 [client internal] load build context
+#11 transferring context: 175B done
+#11 DONE 0.0s
+
+#21 [client stage-1 4/6] COPY --from=build /go/bin/rxload /usr/local/bin/rxload
+#21 CACHED
+
+#22 [client stage-1 5/6] COPY sonde.sh /usr/local/bin/sonde.sh
+#22 CACHED
+
+#23 [client stage-1 3/6] COPY --from=build /go/bin/hey /usr/local/bin/hey
+#23 CACHED
+
+#24 [client build 2/4] RUN go install github.com/rakyll/hey@v0.1.4
+#24 CACHED
+
+#25 [client stage-1 2/6] RUN apt-get update  && apt-get install -y --no-install-recommends curl iperf3 iproute2 procps  && rm -rf /var/lib/apt/lists/*
+#25 CACHED
+
+#26 [client build 4/4] RUN CGO_ENABLED=0 go build -o /go/bin/rxload /src/rxload.go
+#26 CACHED
+
+#27 [client build 3/4] COPY rxload.go /src/rxload.go
+#27 CACHED
+
+#28 [client stage-1 6/6] RUN chmod +x /usr/local/bin/sonde.sh
+#28 CACHED
+
+#29 [client] exporting to image
+#29 exporting layers done
+#29 exporting manifest sha256:ed20734428896694a3e8783222e116bf155919d5a9380e2aaa59d81fb9df1034 0.0s done
+#29 exporting config sha256:5806e7f8d566bd6e4e3414d1bcc01bd1794f591dafec7ff979c5c7a71570f8e7
+#29 exporting config sha256:5806e7f8d566bd6e4e3414d1bcc01bd1794f591dafec7ff979c5c7a71570f8e7 0.0s done
+#29 exporting attestation manifest sha256:1075836663815bae6bfdd1080f3022007a6c2af8f6cd2dfcba3c8c0856b2f02e
+#29 exporting attestation manifest sha256:1075836663815bae6bfdd1080f3022007a6c2af8f6cd2dfcba3c8c0856b2f02e 0.1s done
+#29 exporting manifest list sha256:349bc5d797e66440bf93f27e293c74fbe10d9e3f7a53d68941e740e0856f0946
+#29 ...
+
+#30 [web1] exporting to image
+#30 exporting layers 0.0s done
+#30 exporting manifest sha256:931060445c75b2537aa3c703e7be9173482bc052762cd38a6831f500ce7effce done
+#30 exporting config sha256:1167c73169c73e5e3da5f5490dc619e1dd9a64f3425ccb0c4d31bb0c134099e2 done
+#30 exporting attestation manifest sha256:fe5788323f4fb842b6a8ea6aa5c73efe17867685a8bf65d5fd43b452ddd291de 0.1s done
+#30 exporting manifest list sha256:9189eb90d211a0ab75a9d4a8a22be187f6784e92723071c2d6a1316e41ba342b 0.1s done
+#30 naming to docker.io/library/lb-web:1 0.0s done
+#30 unpacking to docker.io/library/lb-web:1 0.1s done
+#30 DONE 0.4s
+
+#31 [web2] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:ad3ccf61e1ae2b567d7df9a0f6a9143042b5e582d8edb88f3b0614d162959f94 0.1s done
+#31 exporting config sha256:574b4c648ebb6e94cd2f253c0c0f0285d8c3af4e7da47f0b839b7d6fc4c1d633 0.1s done
+#31 exporting attestation manifest sha256:fb05a297e9716195f3e3cd25d92d1d006fdfb45c9c3c3382072370b6d9f7a9fe 0.1s done
+#31 exporting manifest list sha256:3abdb359ec05d8941f6d5225e859bda1c74d4f33204a36d24e284587b5a2cc2a 0.0s done
+#31 naming to docker.io/library/lb-web:1 0.0s done
+#31 unpacking to docker.io/library/lb-web:1 0.0s done
+#31 DONE 0.4s
+
+#29 [client] exporting to image
+#29 exporting manifest list sha256:349bc5d797e66440bf93f27e293c74fbe10d9e3f7a53d68941e740e0856f0946 0.0s done
+#29 naming to docker.io/library/lb-client:1 0.0s done
+#29 unpacking to docker.io/library/lb-client:1 0.0s done
+#29 DONE 0.4s
+
+#32 [web3] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:ad411fc4dfd565ee14c3b173d573fe18e3b80d86888357696984d00bfbc7c07e 0.1s done
+#32 exporting config sha256:ef90bf7c236e878f06a33eb87f4fddd72aa9a0b2ac011a333ae5f7731fbf3ddf 0.1s done
+#32 exporting attestation manifest sha256:8bd2a43d136eb1af89fad7f4ed08e0684c037bb8f4c584191320c15b7105a15a 0.1s done
+#32 exporting manifest list sha256:cfe4873b9155d432429b02d91db093e5c220e8b670dc8d9db5f29963e5e1b093 0.1s done
+#32 naming to docker.io/library/lb-web:1 0.0s done
+#32 unpacking to docker.io/library/lb-web:1 0.1s done
+#32 DONE 0.5s
+
+#33 [lb1 internal] load metadata for docker.io/library/haproxy:3.0.27-alpine
+#33 DONE 1.7s
+
+#34 [web2] resolving provenance for metadata file
+#34 DONE 0.1s
+
+#35 [client] resolving provenance for metadata file
+#35 DONE 0.3s
+
+#36 [web1] resolving provenance for metadata file
+#36 DONE 0.3s
+
+#37 [web3] resolving provenance for metadata file
+#37 DONE 0.0s
+
+#38 [lb1 internal] load .dockerignore
+#38 transferring context: 2B done
+#38 DONE 0.0s
+
+#39 [lb1 1/6] FROM docker.io/library/haproxy:3.0.27-alpine@sha256:30860bc97b3a4b1e48011ce0687d4ba1e4711344af8480c4bec85e3ff8411fee
+#39 resolve docker.io/library/haproxy:3.0.27-alpine@sha256:30860bc97b3a4b1e48011ce0687d4ba1e4711344af8480c4bec85e3ff8411fee 0.1s done
+#39 DONE 0.1s
+
+#40 [lb1 internal] load build context
+#40 transferring context: 874B done
+#40 DONE 0.0s
+
+#41 [lb1 2/6] RUN apk add --no-cache keepalived iproute2 tcpdump
+#41 CACHED
+
+#42 [lb1 3/6] COPY entrypoint.sh /entrypoint.sh
+#42 CACHED
+
+#43 [lb1 5/6] COPY keepalived.conf.template /etc/keepalived/keepalived.conf.template
+#43 CACHED
+
+#44 [lb1 4/6] COPY haproxy.cfg /usr/local/etc/haproxy/haproxy.cfg
+#44 CACHED
+
+#45 [lb1 6/6] RUN chmod +x /entrypoint.sh
+#45 CACHED
+
+#46 [lb1] exporting to image
+#46 exporting layers done
+#46 exporting manifest sha256:76f8f4f0c4ce45d136d341a8ed42cd02dbc119abc054a5517b0f233095831677 0.0s done
+#46 exporting config sha256:f56292fa0dcfc68d049f23e5d8ba2d514442ce7c833cc7fcff7b51ad3819e312 0.0s done
+#46 exporting attestation manifest sha256:ccab53b0a794a8870c107d3154d5f9966248517ef1269bbae67ad4a9b93d88a3 0.0s done
+#46 exporting manifest list sha256:f70c6423ba36f9391bff3e31b084fc2deb286f53fd18e55f911ddab0c3e4abac 0.0s done
+#46 naming to docker.io/library/lb-haproxy:1 done
+#46 unpacking to docker.io/library/lb-haproxy:1 0.0s done
+#46 DONE 0.2s
+
+#47 [lb1] resolving provenance for metadata file
+#47 DONE 0.0s
+ lb-web:1  Built
+ lb-haproxy:1  Built
+ lb-client:1  Built
+ lb-web:1  Built
+ lb-web:1  Built
+ Network projetrxdemo_net_mgmt  Creating
+ Network projetrxdemo_net_mgmt  Created
+ Network projetrxdemo_net_front  Creating
+ Network projetrxdemo_net_front  Created
+ Network projetrxdemo_net_back  Creating
+ Network projetrxdemo_net_back  Created
+ Container web3  Creating
+ Container web2  Creating
+ Container web1  Creating
+ Container client  Creating
+ Container web1  Created
+ Container client  Created
+ Container web2  Created
+ Container web3  Created
+ Container lb1  Creating
+ Container lb1  Created
+ Container client  Starting
+ Container web1  Starting
+ Container web3  Starting
+ Container web2  Starting
+ Container client  Started
+ Container web2  Started
+ Container web3  Started
+ Container web1  Started
+ Container lb1  Starting
+ Container lb1  Started
+curl: (7) Failed to connect to 10.10.0.11 port 80 after 0 ms: Couldn't connect to server
+2026-11-30T11:20:29Z | A2 : service prêt
+2026-11-30T11:20:32Z | A2 : service prêt
+    100 web1
+    100 web2
+    100 web3
+--- Cumul HAProxy (stot) ---
+web1 101
+web2 101
+web3 100
+x-server: web3
+x-server: web1
+x-server: web2
+x-server: web3
+x-server: web1
+x-server: web2
+P9 interrompu : règle netem retirée
+ Container lb1  Stopping
+ Container client  Stopping
+ Container client  Stopped
+ Container client  Removing
+ Container client  Removed
+ Container lb1  Stopped
+ Container lb1  Removing
+ Container lb1  Removed
+ Container web3  Stopping
+ Container web2  Stopping
+ Container web1  Stopping
+ Container web3  Stopped
+ Container web3  Removing
+ Container web2  Stopped
+ Container web2  Removing
+ Container web1  Stopped
+ Container web1  Removing
+ Container web3  Removed
+ Container web2  Removed
+ Container web1  Removed
+ Network projetrxdemo_net_back  Removing
+ Network projetrxdemo_net_front  Removing
+ Network projetrxdemo_net_mgmt  Removing
+ Network projetrxdemo_net_back  Removed
+ Network projetrxdemo_net_front  Removed
+ Network projetrxdemo_net_mgmt  Removed
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.63kB done
+#1 DONE 0.0s
+
+#2 [web2 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 593B done
+#2 DONE 0.0s
+
+#3 [client internal] load build definition from Dockerfile
+#3 transferring dockerfile: 613B done
+#3 DONE 0.0s
+
+#4 [lb1 internal] load build definition from Dockerfile
+#4 transferring dockerfile: 419B done
+#4 DONE 0.1s
+
+#5 [web2 internal] load metadata for docker.io/library/nginx:1.27.3
+#5 ...
+
+#6 [client internal] load metadata for docker.io/library/debian:12-slim
+#6 DONE 0.7s
+
+#5 [web3 internal] load metadata for docker.io/library/nginx:1.27.3
+#5 DONE 0.7s
+
+#7 [lb1 internal] load metadata for docker.io/library/haproxy:3.0.27-alpine
+#7 DONE 0.7s
+
+#8 [web3 internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [web1 internal] load build context
+#9 DONE 0.0s
+
+#10 [lb1 internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.0s
+
+#11 [lb2 internal] load build context
+#11 DONE 0.0s
+
+#12 [client internal] load metadata for docker.io/library/golang:1.23
+#12 DONE 0.8s
+
+#13 [client internal] load .dockerignore
+#13 transferring context: 2B done
+#13 DONE 0.0s
+
+#14 [web1 1/7] FROM docker.io/library/nginx:1.27.3@sha256:bc2f6a7c8ddbccf55bdb19659ce3b0a92ca6559e86d42677a5a02ef6bda2fcef
+#14 resolve docker.io/library/nginx:1.27.3@sha256:bc2f6a7c8ddbccf55bdb19659ce3b0a92ca6559e86d42677a5a02ef6bda2fcef 0.1s done
+#14 DONE 0.1s
+
+#15 [client internal] load build context
+#15 DONE 0.0s
+
+#9 [web1 internal] load build context
+#9 transferring context: 360B done
+#9 DONE 0.0s
+
+#16 [lb1 1/6] FROM docker.io/library/haproxy:3.0.27-alpine@sha256:30860bc97b3a4b1e48011ce0687d4ba1e4711344af8480c4bec85e3ff8411fee
+#16 resolve docker.io/library/haproxy:3.0.27-alpine@sha256:30860bc97b3a4b1e48011ce0687d4ba1e4711344af8480c4bec85e3ff8411fee 0.1s done
+#16 DONE 0.1s
+
+#17 [web3 6/7] COPY 40-iperf3.sh /docker-entrypoint.d/40-iperf3.sh
+#17 CACHED
+
+#18 [web3 3/7] RUN sed -i '1i load_module modules/ngx_http_js_module.so;' /etc/nginx/nginx.conf
+#18 CACHED
+
+#19 [web3 4/7] COPY njs/slow.js /etc/nginx/njs/slow.js
+#19 CACHED
+
+#20 [web3 5/7] COPY default.conf.template /etc/nginx/templates/default.conf.template
+#20 CACHED
+
+#21 [web3 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends iperf3 iproute2 curl  && rm -rf /var/lib/apt/lists/*  && head -c 10M /dev/urandom > /usr/share/nginx/html/big.bin
+#21 CACHED
+
+#11 [lb1 internal] load build context
+#11 transferring context: 284B done
+#11 DONE 0.0s
+
+#22 [web1 7/7] RUN chmod +x /docker-entrypoint.d/40-iperf3.sh
+#22 CACHED
+
+#23 [web3] exporting to image
+#23 ...
+
+#24 [lb1 3/6] COPY entrypoint.sh /entrypoint.sh
+#24 CACHED
+
+#25 [lb1 4/6] COPY haproxy.cfg /usr/local/etc/haproxy/haproxy.cfg
+#25 CACHED
+
+#26 [lb1 5/6] COPY keepalived.conf.template /etc/keepalived/keepalived.conf.template
+#26 CACHED
+
+#27 [lb1 2/6] RUN apk add --no-cache keepalived iproute2 tcpdump
+#27 CACHED
+
+#28 [lb1 6/6] RUN chmod +x /entrypoint.sh
+#28 CACHED
+
+#29 [client stage-1 1/6] FROM docker.io/library/debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#29 resolve docker.io/library/debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.1s done
+#29 DONE 0.1s
+
+#30 [client build 1/4] FROM docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0
+#30 resolve docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0 0.1s done
+#30 DONE 0.1s
+
+#15 [client internal] load build context
+#15 transferring context: 175B done
+#15 DONE 0.0s
+
+#31 [client stage-1 3/6] COPY --from=build /go/bin/hey /usr/local/bin/hey
+#31 CACHED
+
+#32 [client build 4/4] RUN CGO_ENABLED=0 go build -o /go/bin/rxload /src/rxload.go
+#32 CACHED
+
+#33 [client stage-1 2/6] RUN apt-get update  && apt-get install -y --no-install-recommends curl iperf3 iproute2 procps  && rm -rf /var/lib/apt/lists/*
+#33 CACHED
+
+#34 [client build 2/4] RUN go install github.com/rakyll/hey@v0.1.4
+#34 CACHED
+
+#35 [client build 3/4] COPY rxload.go /src/rxload.go
+#35 CACHED
+
+#36 [client stage-1 5/6] COPY sonde.sh /usr/local/bin/sonde.sh
+#36 CACHED
+
+#37 [client stage-1 4/6] COPY --from=build /go/bin/rxload /usr/local/bin/rxload
+#37 CACHED
+
+#38 [client stage-1 6/6] RUN chmod +x /usr/local/bin/sonde.sh
+#38 CACHED
+
+#23 [web3] exporting to image
+#23 exporting layers 0.0s done
+#23 exporting manifest sha256:ad411fc4dfd565ee14c3b173d573fe18e3b80d86888357696984d00bfbc7c07e 0.0s done
+#23 exporting config sha256:ef90bf7c236e878f06a33eb87f4fddd72aa9a0b2ac011a333ae5f7731fbf3ddf 0.0s done
+#23 exporting attestation manifest sha256:a1dcd1159b7f575660ff862b3e57f8e733d2363d12a05ab8d3f0b8fab2e7c344
+#23 exporting attestation manifest sha256:a1dcd1159b7f575660ff862b3e57f8e733d2363d12a05ab8d3f0b8fab2e7c344 0.1s done
+#23 exporting manifest list sha256:ff81fecc2cb6ede123336610c39cd7b53059c5263e26a54ac575297f547cbaf4
+#23 exporting manifest list sha256:ff81fecc2cb6ede123336610c39cd7b53059c5263e26a54ac575297f547cbaf4 0.1s done
+#23 naming to docker.io/library/lb-web:1 0.0s done
+#23 unpacking to docker.io/library/lb-web:1
+#23 unpacking to docker.io/library/lb-web:1 0.1s done
+#23 DONE 0.5s
+
+#39 [client] exporting to image
+#39 exporting layers done
+#39 exporting manifest sha256:ed20734428896694a3e8783222e116bf155919d5a9380e2aaa59d81fb9df1034 0.0s done
+#39 exporting config sha256:5806e7f8d566bd6e4e3414d1bcc01bd1794f591dafec7ff979c5c7a71570f8e7 0.0s done
+#39 exporting attestation manifest sha256:7fa61206f33e1914268012c5589942018553824fd7de4de6471603f1c30bcd90 0.1s done
+#39 exporting manifest list sha256:f2259955d08527ff943175f36008aa8d1e049e1394ecc31d23791a1732705941 0.1s done
+#39 naming to docker.io/library/lb-client:1
+#39 ...
+
+#40 [lb1] exporting to image
+#40 exporting layers 0.0s done
+#40 exporting manifest sha256:76f8f4f0c4ce45d136d341a8ed42cd02dbc119abc054a5517b0f233095831677 0.0s done
+#40 exporting config sha256:f56292fa0dcfc68d049f23e5d8ba2d514442ce7c833cc7fcff7b51ad3819e312 0.0s done
+#40 exporting attestation manifest sha256:d8bd545753235abac53ed4a368c64dfa200640242c1277eff93559b9994d633f 0.2s done
+#40 exporting manifest list sha256:6534ef2ec6ed72fee91341b7551a905ca4951823872e21d65480951c015b13a1 0.1s done
+#40 naming to docker.io/library/lb-haproxy:1 0.0s done
+#40 unpacking to docker.io/library/lb-haproxy:1 0.1s done
+#40 DONE 0.5s
+
+#41 [web1] exporting to image
+#41 exporting layers 0.0s done
+#41 exporting manifest sha256:931060445c75b2537aa3c703e7be9173482bc052762cd38a6831f500ce7effce 0.0s done
+#41 exporting config sha256:1167c73169c73e5e3da5f5490dc619e1dd9a64f3425ccb0c4d31bb0c134099e2 0.1s done
+#41 exporting attestation manifest sha256:3ab59f687fb562295c9d33b4bc87a97423f7e9e0f75b7823cafa22d302fddd07 0.2s done
+#41 exporting manifest list sha256:d448873ab6c80f2cd811400028fe7b9515f34085559d5fcbacc4fb7dbcd65b96 0.1s done
+#41 naming to docker.io/library/lb-web:1 0.0s done
+#41 unpacking to docker.io/library/lb-web:1 0.1s done
+#41 DONE 0.6s
+
+#42 [web2] exporting to image
+#42 exporting layers 0.0s done
+#42 exporting manifest sha256:ad3ccf61e1ae2b567d7df9a0f6a9143042b5e582d8edb88f3b0614d162959f94 0.0s done
+#42 exporting config sha256:574b4c648ebb6e94cd2f253c0c0f0285d8c3af4e7da47f0b839b7d6fc4c1d633 0.1s done
+#42 exporting attestation manifest sha256:4b08b121dc48d4b145a8a4fd7fcde34195081ecf56e2ced5546f46e2a06e8590 0.2s done
+#42 exporting manifest list sha256:490ea579d8f44aed67aae1cee64d8a8e112cf1f511d1e15a939a749ae09b0eb4 0.1s done
+#42 naming to docker.io/library/lb-web:1 0.0s done
+#42 unpacking to docker.io/library/lb-web:1 0.1s done
+#42 DONE 0.6s
+
+#43 [lb2] exporting to image
+#43 exporting layers 0.0s done
+#43 exporting manifest sha256:4d98783e3b8118374161f432f6028973ac2af66c9d576c29af7f1d35f3eaeb65 0.1s done
+#43 exporting config sha256:3a3b356ded7c1b8c9e506f4627d3bf193eca89d611894a5c61e0a712c1742074 0.1s done
+#43 exporting attestation manifest sha256:cdd7b4d5ebaf7d3c80763808c2cd6524a78995c529962631f8b8f8847e376c6d 0.1s done
+#43 exporting manifest list sha256:9f0f05884637ded31af740fbf5a042db1831e1b9c07d2dce7b1859a9193a5561 0.1s done
+#43 naming to docker.io/library/lb-haproxy:1 0.0s done
+#43 unpacking to docker.io/library/lb-haproxy:1 0.0s done
+#43 DONE 0.7s
+
+#39 [client] exporting to image
+#39 naming to docker.io/library/lb-client:1 0.0s done
+#39 unpacking to docker.io/library/lb-client:1 0.1s done
+#39 DONE 0.6s
+
+#44 [web3] resolving provenance for metadata file
+#44 DONE 0.4s
+
+#45 [lb1] resolving provenance for metadata file
+#45 DONE 0.4s
+
+#46 [lb2] resolving provenance for metadata file
+#46 DONE 0.1s
+
+#47 [client] resolving provenance for metadata file
+#47 DONE 0.2s
+
+#48 [web2] resolving provenance for metadata file
+#48 DONE 0.3s
+
+#49 [web1] resolving provenance for metadata file
+#49 DONE 0.0s
+ lb-client:1  Built
+ lb-haproxy:1  Built
+ lb-web:1  Built
+ lb-web:1  Built
+ lb-web:1  Built
+ lb-haproxy:1  Built
+ Network projetrxdemo_net_mgmt  Creating
+ Network projetrxdemo_net_mgmt  Created
+ Network projetrxdemo_net_back  Creating
+ Network projetrxdemo_net_back  Created
+ Network projetrxdemo_net_front  Creating
+ Network projetrxdemo_net_front  Created
+ Container prometheus  Creating
+ Container client  Creating
+ Container cadvisor  Creating
+ Container web1  Creating
+ Container web3  Creating
+ Container web2  Creating
+ Container client  Created
+ Container cadvisor  Created
+ Container web1  Created
+ Container exp-web1  Creating
+ Container web2  Created
+ Container exp-web2  Creating
+ Container web3  Created
+ Container lb2  Creating
+ Container lb1  Creating
+ Container exp-web3  Creating
+ Container prometheus  Created
+ Container grafana  Creating
+ Container grafana  Created
+ Container lb1  Created
+ Container lb2  Created
+ Container exp-web2  Created
+ Container exp-web1  Created
+ Container exp-web3  Created
+ Container cadvisor  Starting
+ Container web2  Starting
+ Container client  Starting
+ Container prometheus  Starting
+ Container web3  Starting
+ Container web1  Starting
+ Container client  Started
+ Container prometheus  Started
+ Container grafana  Starting
+ Container cadvisor  Started
+ Container web2  Started
+ Container exp-web2  Starting
+ Container web1  Started
+ Container exp-web1  Starting
+ Container web3  Started
+ Container lb1  Starting
+ Container exp-web3  Starting
+ Container lb2  Starting
+ Container exp-web2  Started
+ Container grafana  Started
+ Container exp-web1  Started
+ Container exp-web3  Started
+ Container lb1  Started
+ Container lb2  Started
+2026-11-30T11:22:18Z | A3 : VIP lb1, en-têtes X-Server et X-LB, six cibles UP, interfaces admin isolées
+web2
+web2
+exp-web2
+2026-11-30T11:22:23Z | A3 : VIP lb1, en-têtes X-Server et X-LB, six cibles UP, interfaces admin isolées
+x-server: web3
+x-lb: lb1
+lb1
+x-server: web1
+x-lb: lb2
+lb1
+2026-11-30T11:22:32Z | A3 : VIP lb1, en-têtes X-Server et X-LB, six cibles UP, interfaces admin isolées
+ Container lb1  Stopping
+ Container exp-web1  Stopping
+ Container lb2  Stopping
+ Container exp-web2  Stopping
+ Container exp-web3  Stopping
+ Container cadvisor  Stopping
+ Container grafana  Stopping
+ Container client  Stopping
+ Container exp-web3  Stopped
+ Container exp-web3  Removing
+ Container exp-web2  Stopped
+ Container exp-web2  Removing
+ Container exp-web1  Stopped
+ Container exp-web1  Removing
+ Container cadvisor  Stopped
+ Container cadvisor  Removing
+ Container exp-web3  Removed
+ Container exp-web1  Removed
+ Container exp-web2  Removed
+ Container cadvisor  Removed
+ Container lb2  Stopped
+ Container lb2  Removing
+ Container lb1  Stopped
+ Container lb1  Removing
+ Container lb2  Removed
+ Container lb1  Removed
+ Container web2  Stopping
+ Container web3  Stopping
+ Container web1  Stopping
+ Container web1  Stopped
+ Container web1  Removing
+ Container web2  Stopped
+ Container web2  Removing
+ Container web3  Stopped
+ Container web3  Removing
+ Container web1  Removed
+ Container web2  Removed
+ Container web3  Removed
+ Container grafana  Stopped
+ Container grafana  Removing
+ Container grafana  Removed
+ Container prometheus  Stopping
+ Container prometheus  Stopped
+ Container prometheus  Removing
+ Container prometheus  Removed
+ Container client  Stopped
+ Container client  Removing
+ Container client  Removed
+ Network projetrxdemo_net_front  Removing
+ Network projetrxdemo_net_mgmt  Removing
+ Network projetrxdemo_net_back  Removing
+ Network projetrxdemo_net_mgmt  Removed
+ Network projetrxdemo_net_back  Removed
+ Network projetrxdemo_net_front  Removed
+DEMO_OK

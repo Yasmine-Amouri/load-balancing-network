@@ -1,0 +1,7 @@
+2026-11-30T00:34:29.643761516Z [NOTICE]   (8) : haproxy version is 3.0.27-a2b09cd
+2026-11-30T00:34:29.646538833Z [WARNING]  (8) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-30T00:34:29.646659460Z [WARNING]  (8) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-30T00:34:29.649315213Z Warnings were found.
+2026-11-30T00:34:29.751226910Z [NOTICE]   (1) : haproxy version is 3.0.27-a2b09cd
+2026-11-30T00:34:29.751323460Z [WARNING]  (1) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-30T00:34:29.751350526Z [WARNING]  (1) : config : log format ignored for frontend 'fe_metrics' since it has no log address.

@@ -1,0 +1,1 @@
+{"generator":"rxload","started_at":"2026-11-30T00:19:18.755013509Z","duration_seconds":120.019833162,"responses":{"200":1048393,"502":50,"503":560},"transport_errors":0,"bytes_received":68210815,"latency_seconds":{"100":15.006083,"50":0.001095,"95":0.002441,"99":0.004214},"mean_latency_seconds":0.0019574180235900182}

@@ -5,6 +5,7 @@ services:
     container_name: lb1
     environment:
       LB_NAME: lb1
+      MGMT_IP: 10.30.0.11
       ENABLE_KEEPALIVED: "1"
       STATE: ${LB1_STATE:-MASTER}     # BACKUP pour le test nopreempt (P7)
       PRIORITY: "150"
@@ -13,18 +14,16 @@ services:
       NOPREEMPT: ${NOPREEMPT:-0}
       BALANCE: ${BALANCE:-leastconn}  # algorithme retenu en A2
       RETRIES: ${RETRIES:-3}
-      W1: "1"
-      W2: "1"
-      W3: "1"
+      W1: ${W1:-1}
+      W2: ${W2:-1}
+      W3: ${W3:-1}
     cap_add: [NET_ADMIN, NET_RAW]     # VIP + sockets VRRP/ARP
-    volumes:
-      - ./lb/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
     ports:
-      - "8404:8404"
+      - "127.0.0.1:8404:8404"
     networks:
       net_front: { ipv4_address: 10.10.0.11 }
       net_back:  { ipv4_address: 10.20.0.11 }
-      net_mgmt:  { ipv4_address: 10.30.0.11 }
+      net_mgmt:  { ipv4_address: 10.30.0.11, gw_priority: 1 }
     depends_on: [web1, web2, web3]
 
   lb2:
@@ -33,6 +32,7 @@ services:
     container_name: lb2
     environment:
       LB_NAME: lb2
+      MGMT_IP: 10.30.0.12
       ENABLE_KEEPALIVED: "1"
       STATE: BACKUP
       PRIORITY: "100"
@@ -41,18 +41,16 @@ services:
       NOPREEMPT: ${NOPREEMPT:-0}
       BALANCE: ${BALANCE:-leastconn}
       RETRIES: ${RETRIES:-3}
-      W1: "1"
-      W2: "1"
-      W3: "1"
+      W1: ${W1:-1}
+      W2: ${W2:-1}
+      W3: ${W3:-1}
     cap_add: [NET_ADMIN, NET_RAW]
-    volumes:
-      - ./lb/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
     ports:
-      - "8414:8404"                   # stats lb2 sur 8414 côté hôte
+      - "127.0.0.1:8414:8404"        # stats lb2 sur 8414 côté hôte
     networks:
       net_front: { ipv4_address: 10.10.0.12 }
       net_back:  { ipv4_address: 10.20.0.12 }
-      net_mgmt:  { ipv4_address: 10.30.0.12 }
+      net_mgmt:  { ipv4_address: 10.30.0.12, gw_priority: 1 }
     depends_on: [web1, web2, web3]
 
   web1:
@@ -122,8 +120,8 @@ services:
     image: prom/prometheus:v3.5.0
     container_name: prometheus
     volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    ports: ["9090:9090"]
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro,z
+    ports: ["127.0.0.1:9090:9090"]
     networks:
       net_mgmt: { ipv4_address: 10.30.0.31 }
 
@@ -134,15 +132,15 @@ services:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: admin
     volumes:
-      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
-    ports: ["3000:3000"]
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro,z
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro,z
+    ports: ["127.0.0.1:3000:3000"]
     networks:
       net_mgmt: { ipv4_address: 10.30.0.32 }
     depends_on: [prometheus]
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.52.1
+    image: ghcr.io/google/cadvisor:0.55.1
     container_name: cadvisor
     privileged: true
     command: ["--docker_only=true", "--housekeeping_interval=5s"]
