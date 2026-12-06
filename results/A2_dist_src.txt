@@ -1,0 +1,5 @@
+    300 web2
+--- Cumul HAProxy (stot) ---
+web1 0
+web2 300
+web3 0

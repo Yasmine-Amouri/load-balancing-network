@@ -1,0 +1,46 @@
+
+Summary:
+  Total:	8.0010 secs
+  Slowest:	0.0700 secs
+  Fastest:	0.0000 secs
+  Average:	0.0016 secs
+  Requests/sec:	140151.6366
+  
+  Total data:	72887750 bytes
+  Size/request:	72 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.007 [984956]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.014 [528]	|
+  0.021 [472]	|
+  0.028 [168]	|
+  0.035 [75]	|
+  0.042 [73]	|
+  0.049 [2391]	|
+  0.056 [7357]	|
+  0.063 [3344]	|
+  0.070 [635]	|
+
+
+Latency distribution:
+  10% in 0.0001 secs
+  25% in 0.0002 secs
+  50% in 0.0005 secs
+  75% in 0.0009 secs
+  90% in 0.0017 secs
+  95% in 0.0024 secs
+  99% in 0.0503 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0700 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0174 secs
+  resp wait:	0.0014 secs, 0.0000 secs, 0.0696 secs
+  resp read:	0.0001 secs, 0.0000 secs, 0.0049 secs
+
+Status code distribution:
+  [200]	1000000 responses
+
+
+

@@ -1,0 +1,4 @@
+Requetes sonde      : 657 (200: 555, echecs: 102)
+Dispo par requetes  : 84.47 %
+Plus longue coupure : 60.53 s (de 1795967878.800 a 1795967939.326)
+Dispo temporelle    : 49.17 % (sur 119.1 s)

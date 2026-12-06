@@ -1,0 +1,6 @@
+Requêtes sonde : 572 (200 : 472, échecs : 100)
+Disponibilité par requêtes : 82.52 %
+Phase avant : 239/239 réponses 200 (100.00 %)
+Phase panne : 0/98 réponses 200 (0.00 %)
+Phase après : 233/235 réponses 200 (99.15 %)
+Coupure : 60.503 s (dernier 200 1796036939.444, premier 200 1796036999.947).

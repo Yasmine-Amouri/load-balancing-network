@@ -1,1 +1,4 @@
 remarques.txt
+__pycache__/
+.playwright-cli/
+results/local/

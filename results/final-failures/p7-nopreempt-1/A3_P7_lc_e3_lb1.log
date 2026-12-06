@@ -1,0 +1,16 @@
+2026-11-29T23:46:05.485605248Z [NOTICE]   (8) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:46:05.485713995Z [WARNING]  (8) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:46:05.485735538Z [WARNING]  (8) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-29T23:46:05.488201593Z Warnings were found.
+2026-11-29T23:46:05.506167689Z Sun Nov 29 23:46:05 2026: Starting Keepalived v2.3.4 (06/10,2025)
+2026-11-29T23:46:05.507232946Z Sun Nov 29 23:46:05 2026: Running on Linux 7.2.5-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Sep 11 15:11:05 UTC 2026 (built for Linux 7.0.0)
+2026-11-29T23:46:05.507298284Z Sun Nov 29 23:46:05 2026: Command line: 'keepalived' '--dont-fork' '--log-console' '-f' '/etc/keepalived/keepalived.conf'
+2026-11-29T23:46:05.507315137Z Sun Nov 29 23:46:05 2026: Configuration file /etc/keepalived/keepalived.conf
+2026-11-29T23:46:05.507976577Z Sun Nov 29 23:46:05 2026: NOTICE: setting config option max_auto_priority should result in better keepalived performance
+2026-11-29T23:46:05.508389611Z Sun Nov 29 23:46:05 2026: Starting VRRP child process, pid=17
+2026-11-29T23:46:05.514155184Z Sun Nov 29 23:46:05 2026: Startup complete
+2026-11-29T23:46:05.514505105Z Sun Nov 29 23:46:05 2026: (VI_1) Entering BACKUP STATE (init)
+2026-11-29T23:46:05.517920860Z Sun Nov 29 23:46:05 2026: VRRP_Script(chk_haproxy) succeeded
+2026-11-29T23:46:05.588958327Z [NOTICE]   (15) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:46:05.589028239Z [WARNING]  (15) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:46:05.589040929Z [WARNING]  (15) : config : log format ignored for frontend 'fe_metrics' since it has no log address.

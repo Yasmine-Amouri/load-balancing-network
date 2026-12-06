@@ -1,0 +1,29 @@
+2026-11-29T23:27:59.823511863Z Sun Nov 29 23:27:59 2026: Script `chk_haproxy` now returning 1
+2026-11-29T23:28:00.823219772Z Sun Nov 29 23:28:00 2026: VRRP_Script(chk_haproxy) failed (exited with status 1)
+2026-11-29T23:28:00.823326814Z Sun Nov 29 23:28:00 2026: (VI_1) Changing effective priority from 150 to 90
+2026-11-29T23:28:03.859744742Z Sun Nov 29 23:28:03 2026: (VI_1) Master received advert from 10.10.0.12 with higher priority 100, ours 90
+2026-11-29T23:28:03.859846717Z Sun Nov 29 23:28:03 2026: (VI_1) Entering BACKUP STATE
+2026-11-29T23:28:59.043433039Z Sun Nov 29 23:28:59 2026: Stopping
+2026-11-29T23:29:00.051427495Z Sun Nov 29 23:29:00 2026: Stopped
+2026-11-29T23:29:00.052605937Z Sun Nov 29 23:29:00 2026: Stopped Keepalived v2.3.4 (06/10,2025)
+2026-11-29T23:29:01.811282028Z [NOTICE]   (8) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:29:01.811595289Z [WARNING]  (8) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:29:01.811631591Z [WARNING]  (8) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-29T23:29:01.815662606Z Warnings were found.
+2026-11-29T23:29:01.837438820Z Sun Nov 29 23:29:01 2026: Starting Keepalived v2.3.4 (06/10,2025)
+2026-11-29T23:29:01.837796441Z Sun Nov 29 23:29:01 2026: Running on Linux 7.2.5-200.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Fri Sep 11 15:11:05 UTC 2026 (built for Linux 7.0.0)
+2026-11-29T23:29:01.837853931Z Sun Nov 29 23:29:01 2026: Command line: 'keepalived' '--dont-fork' '--log-console' '-f' '/etc/keepalived/keepalived.conf'
+2026-11-29T23:29:01.838273564Z Sun Nov 29 23:29:01 2026: Configuration file /etc/keepalived/keepalived.conf
+2026-11-29T23:29:01.840734105Z Sun Nov 29 23:29:01 2026: NOTICE: setting config option max_auto_priority should result in better keepalived performance
+2026-11-29T23:29:01.840895000Z Sun Nov 29 23:29:01 2026: Starting VRRP child process, pid=17
+2026-11-29T23:29:01.850238306Z Sun Nov 29 23:29:01 2026: Startup complete
+2026-11-29T23:29:01.851799286Z Sun Nov 29 23:29:01 2026: (VI_1) Entering BACKUP STATE (init)
+2026-11-29T23:29:01.854807962Z Sun Nov 29 23:29:01 2026: VRRP_Script(chk_haproxy) succeeded
+2026-11-29T23:29:01.876618168Z Sun Nov 29 23:29:01 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:29:01.947377382Z [NOTICE]   (15) : haproxy version is 3.0.27-a2b09cd
+2026-11-29T23:29:01.947475714Z [WARNING]  (15) : config : log format ignored for frontend 'fe_http' since it has no log address.
+2026-11-29T23:29:01.947496151Z [WARNING]  (15) : config : log format ignored for frontend 'fe_metrics' since it has no log address.
+2026-11-29T23:29:02.876586569Z Sun Nov 29 23:29:02 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:29:03.876835627Z Sun Nov 29 23:29:03 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:29:04.877323208Z Sun Nov 29 23:29:04 2026: (VI_1) received lower priority (100) advert from 10.10.0.12 - discarding
+2026-11-29T23:29:05.265202436Z Sun Nov 29 23:29:05 2026: (VI_1) Entering MASTER STATE

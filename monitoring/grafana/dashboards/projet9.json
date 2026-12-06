@@ -1,0 +1,58 @@
+{
+  "uid": "projet9",
+  "title": "Projet 9 — LB & HA",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Req/s 2xx par serveur",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "legendFormat": "{{server}}",
+        "expr": "sum by (server) (rate(haproxy_server_http_responses_total{proxy=\"be_web\",code=\"2xx\"}[30s]))" }],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Serveurs UP (1) / DOWN (0)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "legendFormat": "{{instance}} {{server}}",
+        "expr": "haproxy_server_status{proxy=\"be_web\",state=\"UP\"}" }],
+      "fieldConfig": { "defaults": { "unit": "short", "max": 1, "min": 0 }, "overrides": [] }
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Débit frontend (req/s)",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "legendFormat": "{{instance}}",
+        "expr": "sum by (instance) (rate(haproxy_frontend_http_requests_total{proxy=\"fe_http\"}[30s]))" }],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "CPU conteneurs (cœurs)",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "legendFormat": "{{name}}",
+        "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"web1|web2|web3|lb1|lb2|client\"}[30s]))" }],
+      "fieldConfig": { "defaults": { "unit": "none" }, "overrides": [] }
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "Temps de réponse moyen par serveur (HAProxy)",
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "legendFormat": "{{instance}} {{server}}",
+        "expr": "haproxy_server_response_time_average_seconds{proxy=\"be_web\"}" }],
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] }
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Taux de réponses HTTP hors 2xx",
+      "description": "Pourcentage des réponses HTTP observées par HAProxy. Les erreurs de transport sont mesurées côté client.",
+      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "legendFormat": "{{instance}}",
+        "expr": "100 * sum by (instance) (rate(haproxy_frontend_http_responses_total{proxy=\"fe_http\",code!=\"2xx\"}[30s])) / (sum by (instance) (rate(haproxy_frontend_http_responses_total{proxy=\"fe_http\"}[30s])) > 0)" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0 }, "overrides": [] }
+    }
+  ]
+}

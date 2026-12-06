@@ -1,0 +1,6 @@
+2026-11-29T23:28:01.250655999Z Sun Nov 29 23:28:01 2026: (VI_1) received lower priority (90) advert from 10.10.0.11 - discarding
+2026-11-29T23:28:02.250029818Z Sun Nov 29 23:28:02 2026: (VI_1) received lower priority (90) advert from 10.10.0.11 - discarding
+2026-11-29T23:28:03.250659619Z Sun Nov 29 23:28:03 2026: (VI_1) received lower priority (90) advert from 10.10.0.11 - discarding
+2026-11-29T23:28:03.859217498Z Sun Nov 29 23:28:03 2026: (VI_1) Entering MASTER STATE
+2026-11-29T23:29:05.266219635Z Sun Nov 29 23:29:05 2026: (VI_1) Master received advert from 10.10.0.11 with higher priority 150, ours 100
+2026-11-29T23:29:05.268905310Z Sun Nov 29 23:29:05 2026: (VI_1) Entering BACKUP STATE

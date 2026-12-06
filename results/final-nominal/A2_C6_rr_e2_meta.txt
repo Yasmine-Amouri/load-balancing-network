@@ -1,0 +1,26 @@
+architecture=A2
+scenario=C6
+essai=e2
+algo=rr
+generator=rxload
+profil=s=60 c=45 q=200 / + c=5 /slow
+host=fedora
+kernel=7.2.5-200.fc44.x86_64
+logical_cpus=16
+commit=675e040
+docker=29.8.2
+warmup_seconds=10
+started_at=2026-11-30T00:04:33Z
+client.nano_cpus=0
+web1.nano_cpus=500000000
+web2.nano_cpus=500000000
+web3.nano_cpus=500000000
+lb1.nano_cpus=0
+lb1.image=sha256:24f4d5ad4950aec18ae5c1c0b1aca3ee13b3566bb3087ee2df14781ad0a582c4
+lb1.stop_signal=SIGTERM
+lb1.balance=roundrobin
+lb1.weights=1/1/1
+lb1.retries=3
+lb1.redispatch=on
+exit_status=0
+finished_at=2026-11-30T00:05:45Z

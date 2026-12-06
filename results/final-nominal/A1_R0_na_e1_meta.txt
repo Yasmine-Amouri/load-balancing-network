@@ -1,0 +1,17 @@
+architecture=A1
+scenario=R0
+essai=e1
+algo=na
+generator=rxload
+profil=iperf3 s=30 c=1
+host=fedora
+kernel=7.2.5-200.fc44.x86_64
+logical_cpus=16
+commit=675e040
+docker=29.8.2
+warmup_seconds=10
+started_at=2026-11-30T11:16:21Z
+client.nano_cpus=0
+web1.nano_cpus=500000000
+exit_status=0
+finished_at=2026-11-30T11:17:01Z

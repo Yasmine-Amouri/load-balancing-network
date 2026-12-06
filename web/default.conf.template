@@ -2,6 +2,7 @@ js_import slow from /etc/nginx/njs/slow.js;
 
 server {
     listen 80;
+    access_log off;
     add_header X-Server ${SERVER_ID} always;
 
     location = / {
@@ -10,7 +11,6 @@ server {
     }
 
     location = /health {
-        access_log off;
         default_type text/plain;
         return 200 "OK\n";
     }
@@ -21,5 +21,11 @@ server {
 
     location = /big.bin {
         root /usr/share/nginx/html;
+    }
+    location = /stub_status {
+        stub_status;
+        allow 127.0.0.1;
+        allow 10.30.0.0/24;
+        deny all;
     }
 }
